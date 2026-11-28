@@ -1,4 +1,5 @@
 .pdf-review/
 *.pdf
 *.pptx
+!Пастрами_2_Чёрный_премиум.pptx
 *.docx
