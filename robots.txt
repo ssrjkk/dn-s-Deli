@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ssrjkk.github.io/dn-s-Deli/sitemap.xml
+Sitemap: https://dikmansdeli.ru/sitemap.xml
