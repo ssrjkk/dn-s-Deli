@@ -29,7 +29,7 @@ Open http://localhost:8080/.
 - `assets/photos/` — 7 `.webp` files, the only images the page references.
 - `assets/fonts/` — `manrope-var.woff2` (one self-hosted variable font, weights 400-700, subset
   to the characters the page uses) and `OFL.txt`, its license.
-- `Пастрами_2_Чёрный_премиум.pdf` — the HoReCa deck the "Открыть презентацию" button links to.
+- `dikmans-deli-horeca.pdf` — the HoReCa deck the "Открыть презентацию" button links to.
 - `robots.txt`, `sitemap.xml`, `.nojekyll`, `CNAME.example` — crawler and Pages support files.
 
 ## Constraints kept

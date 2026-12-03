@@ -1,8 +1,7 @@
 .pdf-review/
 .DS_Store
 *.pdf
-!Пастрами_2_Чёрный_премиум.pdf
+!dikmans-deli-horeca.pdf
 *.pptx
-!Пастрами_2_Чёрный_премиум.pptx
 *.docx
 qoderDELI.md

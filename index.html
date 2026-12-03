@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Дикмаn’s Deli — пастрами из курицы, томлёные цыплята и гриль на Сытном рынке</title>
-  <meta name="description" content="Дикмаn’s Deli на Сытном рынке в Санкт-Петербурге (с 2015 года): куриное пастрами и томлёные цыплята из печи «Истома», курица гриль, обеды в офис и поставки HoReCa.">
+  <title>Дикман’s Deli — пастрами из курицы, томлёные цыплята и гриль на Сытном рынке</title>
+  <meta name="description" content="Дикман’s Deli на Сытном рынке в Санкт-Петербурге (с 2015 года): куриное пастрами и томлёные цыплята из печи «Истома», курица гриль, обеды в офис и поставки HoReCa.">
   <meta name="theme-color" content="#0E0D0C">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='64'%20height='64'%20viewBox='0%200%2064%2064'><rect%20width='64'%20height='64'%20rx='14'%20fill='%230E0D0C'/><rect%20x='3'%20y='3'%20width='58'%20height='58'%20rx='11'%20fill='none'%20stroke='%23D4A562'%20stroke-width='2'/><path%20fill='%23D4A562'%20fill-rule='evenodd'%20d='M19%2016H45L52%2046H12ZM26%2024H38L41%2039H23ZM12%2046H21V53H12ZM43%2046H52V53H43Z'/></svg>">
   <link rel="canonical" href="https://dikmansdeli.ru/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="Дикмаn’s Deli">
-  <meta property="og:title" content="Дикмаn’s Deli — пастрами из курицы и гриль на Сытном рынке">
+  <meta property="og:site_name" content="Дикман’s Deli">
+  <meta property="og:title" content="Дикман’s Deli — пастрами из курицы и гриль на Сытном рынке">
   <meta property="og:description" content="Цыплёнок без костей, сутки в маринаде и медленное томление в печи «Истома». Санкт-Петербург, Сытнинская пл., 4П.">
   <meta property="og:url" content="https://dikmansdeli.ru/">
   <meta property="og:image" content="https://dikmansdeli.ru/assets/photos/pastrami-hero.webp">
@@ -236,6 +237,10 @@
     .section {
       padding: clamp(64px, 8vw, 108px) 0;
       border-top: 1px solid var(--line);
+    }
+
+    section[id] {
+      scroll-margin-top: 88px;
     }
 
     .section-surface {
@@ -523,6 +528,19 @@
       padding: 0;
     }
 
+    .menu-cat-full {
+      grid-column: 1 / -1;
+    }
+
+    .menu-cat-full .menu-list {
+      columns: 2;
+      column-gap: 56px;
+    }
+
+    .menu-cat-full .menu-item {
+      break-inside: avoid;
+    }
+
     .menu-item {
       display: flex;
       align-items: baseline;
@@ -663,7 +681,6 @@
       font-size: 15px;
     }
 
-    .contact-list dt,
     .contact-key {
       color: var(--muted);
       font-weight: 600;
@@ -725,9 +742,17 @@
       .header-inner {
         gap: 18px;
       }
+
+      .menu-cat-full .menu-list {
+        columns: 1;
+      }
     }
 
     @media (max-width: 760px) {
+      section[id] {
+        scroll-margin-top: 136px;
+      }
+
       .header-inner {
         flex-wrap: wrap;
         padding: 12px 0;
@@ -770,7 +795,8 @@
   {
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    "name": "Дикмаn’s Deli",
+    "name": "Дикман’s Deli",
+    "alternateName": "Dikman’s Deli",
     "description": "Пастрами из курицы, цыплята без костей, томлёные в печи «Истома», курица гриль, сэндвичи и обеды на Сытном рынке в Санкт-Петербурге.",
     "url": "https://dikmansdeli.ru/",
     "telephone": "+79633124040",
@@ -801,7 +827,7 @@
     ],
     "hasMenu": {
       "@type": "Menu",
-      "name": "Основное меню Дикмаn’s Deli",
+      "name": "Основное меню Дикман’s Deli",
       "hasMenuSection": [
         {
           "@type": "MenuSection",
@@ -812,7 +838,8 @@
             { "@type": "MenuItem", "name": "Томлёный цыплёнок в кавказском стиле", "offers": { "@type": "Offer", "price": "1400", "priceCurrency": "RUB" } },
             { "@type": "MenuItem", "name": "Томлёный цыплёнок в классическом стиле", "offers": { "@type": "Offer", "price": "1400", "priceCurrency": "RUB" } },
             { "@type": "MenuItem", "name": "Половина томлёного цыплёнка", "offers": { "@type": "Offer", "price": "750", "priceCurrency": "RUB" } },
-            { "@type": "MenuItem", "name": "Четверть томлёного цыплёнка", "offers": { "@type": "Offer", "price": "450", "priceCurrency": "RUB" } }
+            { "@type": "MenuItem", "name": "Четверть томлёного цыплёнка", "offers": { "@type": "Offer", "price": "450", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Куриные крылья копчёные / соус", "offers": { "@type": "Offer", "price": "450", "priceCurrency": "RUB" } }
           ]
         },
         {
@@ -843,6 +870,35 @@
             { "@type": "MenuItem", "name": "Комбо: четверть томлёного цыплёнка, фри, соус", "offers": { "@type": "Offer", "price": "550", "priceCurrency": "RUB" } },
             { "@type": "MenuItem", "name": "Комбо: копчёные крылья, фри, соус", "offers": { "@type": "Offer", "price": "550", "priceCurrency": "RUB" } }
           ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Супы, салаты и закуски",
+          "hasMenuItem": [
+            { "@type": "MenuItem", "name": "Куриный бульон, зелень", "offers": { "@type": "Offer", "price": "250", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Японский куриный бульон", "offers": { "@type": "Offer", "price": "350", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Японский суп с курицей и лапшой", "offers": { "@type": "Offer", "price": "450", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Салат с цыплёнком, яйцом и зелёным яблоком", "offers": { "@type": "Offer", "price": "400", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Битые огурцы", "offers": { "@type": "Offer", "price": "100", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Маринованные овощи по-израильски", "offers": { "@type": "Offer", "price": "100", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Картофель фри", "offers": { "@type": "Offer", "price": "200", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Картофель по-деревенски", "offers": { "@type": "Offer", "price": "250", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Соус на выбор", "offers": { "@type": "Offer", "price": "70", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Добавки (цыплёнок, яйцо)", "offers": { "@type": "Offer", "price": "50", "priceCurrency": "RUB" } }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Напитки",
+          "hasMenuItem": [
+            { "@type": "MenuItem", "name": "Фильтр-кофе", "offers": { "@type": "Offer", "price": "150", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Чай в ассортименте", "offers": { "@type": "Offer", "price": "150", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Лимонады 0,5 л", "offers": { "@type": "Offer", "price": "150", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Сок 0,2 л (пакет)", "offers": { "@type": "Offer", "price": "150", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Сок 0,2 л (стекло)", "offers": { "@type": "Offer", "price": "200", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Пиво разливное 0,4 л", "offers": { "@type": "Offer", "price": "350", "priceCurrency": "RUB" } },
+            { "@type": "MenuItem", "name": "Пиво бутылочное", "offers": { "@type": "Offer", "price": "400", "priceCurrency": "RUB" } }
+          ]
         }
       ]
     }
@@ -854,12 +910,12 @@
   <!-- ===== HEADER ===== -->
   <header class="header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Дикмаn’s Deli — на главную">
-        <svg viewBox="0 0 260 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EST. 2015 ДИКMAN'S deli">
-          <path d="M88 12H8V74H92M172 12H252V74H168" stroke="#F4F1EA" stroke-width="2.5"/>
-          <text x="130" y="17" text-anchor="middle" fill="#F4F1EA" font-family="Manrope, sans-serif" font-size="11" font-weight="600" letter-spacing="3">EST. 2015</text>
-          <text x="130" y="57" text-anchor="middle" fill="#F4F1EA" font-family="Manrope, sans-serif" font-size="33" font-weight="700" letter-spacing="2.5">ДИКMAN’S</text>
-          <text x="130" y="83" text-anchor="middle" fill="#D4A562" font-family="Georgia, serif" font-style="italic" font-size="25" letter-spacing="1">deli</text>
+      <a class="brand" href="#top" aria-label="Дикман’s Deli — на главную">
+        <svg viewBox="0 0 280 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EST. 2015 ДИКMAN'S deli">
+          <path d="M98 12H18V74H102M182 12H262V74H178" stroke="#F4F1EA" stroke-width="2.5"/>
+          <text x="140" y="17" text-anchor="middle" fill="#F4F1EA" font-family="Manrope, sans-serif" font-size="11" font-weight="600" letter-spacing="3">EST. 2015</text>
+          <text x="140" y="57" text-anchor="middle" fill="#F4F1EA" font-family="Manrope, sans-serif" font-size="33" font-weight="700" letter-spacing="2.5">ДИКMAN’S</text>
+          <text x="140" y="83" text-anchor="middle" fill="#D4A562" font-family="Georgia, serif" font-style="italic" font-size="25" letter-spacing="1">deli</text>
         </svg>
       </a>
 
@@ -882,7 +938,7 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <p class="eyebrow">Дикмаn’s Deli · с 2015 года · Сытный рынок</p>
+            <p class="eyebrow">Дикман’s Deli · с 2015 года · Сытный рынок</p>
             <h1>Пастрами из курицы и гриль на Сытном рынке</h1>
             <p class="lead">Цыплёнок без костей, сутки в маринаде и медленное томление в печи «Истома». Готовим в Санкт-Петербурге с предсказуемым качеством от партии к партии.</p>
             <div class="btn-row">
@@ -892,7 +948,7 @@
           </div>
 
           <div class="hero-media">
-            <img src="assets/photos/pastrami-hero.webp" alt="Куриное пастрами из печи «Истома» с соусом и огурцами в Дикмаn’s Deli" width="900" height="675" fetchpriority="high" decoding="async">
+            <img src="assets/photos/pastrami-hero.webp" alt="Куриное пастрами из печи «Истома» с соусом и огурцами в Дикман’s Deli" width="900" height="675" fetchpriority="high" decoding="async">
             <div class="hero-caption">
               <span>Цыплёнок без костей · 1–1,2 кг</span>
               <span>Печь «Истома»</span>
@@ -1008,19 +1064,19 @@
 
         <div class="photo-strip">
           <figure class="photo-card">
-            <img src="assets/photos/chicken-grill.webp" alt="Курица гриль с хрустящей корочкой и лавашем" loading="lazy" decoding="async">
+            <img src="assets/photos/chicken-grill.webp" width="800" height="600" alt="Курица гриль с хрустящей корочкой и лавашем" loading="lazy" decoding="async">
             <figcaption>Курица гриль</figcaption>
           </figure>
           <figure class="photo-card">
-            <img src="assets/photos/chicken-wings.webp" alt="Копчёные куриные крылья с соусом" loading="lazy" decoding="async">
+            <img src="assets/photos/chicken-wings.webp" width="800" height="600" alt="Копчёные куриные крылья с соусом" loading="lazy" decoding="async">
             <figcaption>Копчёные крылья</figcaption>
           </figure>
           <figure class="photo-card">
-            <img src="assets/photos/lunch-classic.webp" alt="Классический обед: куриный бульон с зеленью и сэндвич" loading="lazy" decoding="async">
+            <img src="assets/photos/lunch-classic.webp" width="800" height="600" alt="Классический обед: куриный бульон с зеленью и сэндвич" loading="lazy" decoding="async">
             <figcaption>Классический обед</figcaption>
           </figure>
           <figure class="photo-card">
-            <img src="assets/photos/lunch-japanese.webp" alt="Японский обед: сэндвич на хлебе Хоккайдо и бульон" loading="lazy" decoding="async">
+            <img src="assets/photos/lunch-japanese.webp" width="800" height="600" alt="Японский обед: сэндвич на хлебе Хоккайдо и бульон" loading="lazy" decoding="async">
             <figcaption>Сэндвич на хлебе Хоккайдо</figcaption>
           </figure>
         </div>
@@ -1175,7 +1231,7 @@
           </div>
 
           <!-- Категория 5 -->
-          <div class="menu-cat">
+          <div class="menu-cat menu-cat-full">
             <div class="menu-cat-head">
               <h3>Напитки</h3>
             </div>
@@ -1237,7 +1293,7 @@
           </div>
 
           <div class="media-frame">
-            <img src="assets/photos/lunch-spread.webp" alt="Обеды и томлёные цыплята Дикмаn’s Deli на компанию" loading="lazy" decoding="async">
+            <img src="assets/photos/lunch-spread.webp" width="800" height="600" alt="Обеды и томлёные цыплята Дикман’s Deli на компанию" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
@@ -1277,7 +1333,7 @@
         </p>
 
         <div class="btn-row">
-          <a class="btn btn-primary" href="Пастрами_2_Чёрный_премиум.pdf" target="_blank" rel="noopener">Открыть презентацию (PDF)</a>
+          <a class="btn btn-primary" href="dikmans-deli-horeca.pdf" target="_blank" rel="noopener">Открыть презентацию (PDF)</a>
           <a class="btn btn-outline" href="tel:+79633124040">Обсудить поставки · +7 963 312-40-40</a>
         </div>
       </div>
@@ -1317,7 +1373,7 @@
           </div>
 
           <div class="media-frame">
-            <img src="assets/photos/shopfront.webp" alt="Вход в Дикмаn’s Deli на Сытном рынке в Санкт-Петербурге" loading="lazy" decoding="async">
+            <img src="assets/photos/shopfront.webp" width="800" height="600" alt="Вход в Дикман’s Deli на Сытном рынке в Санкт-Петербурге" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
@@ -1328,7 +1384,7 @@
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© 2015–2026 Дикмаn’s Deli · Санкт-Петербург, Сытнинская пл., 4П</span>
+      <span>© 2015–2026 Дикман’s Deli · Санкт-Петербург, Сытнинская пл., 4П</span>
       <a href="#top">Наверх ↑</a>
     </div>
   </footer>
