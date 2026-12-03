@@ -1,7 +1,10 @@
+.incoming/
 .pdf-review/
 .DS_Store
 *.pdf
 !dikmans-deli-horeca.pdf
 *.pptx
 *.docx
+*.xlsx
+!dikmans-price-2026.xlsx
 qoderDELI.md
