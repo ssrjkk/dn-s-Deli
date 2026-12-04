@@ -24,7 +24,8 @@ Open http://localhost:8080/.
 ## Structure
 
 - `index.html` — the whole site: markup, inline CSS, inline JS (menu toggle, lead-form handling,
-  a `CONFIG` object at the end of the file), one JSON-LD block.
+  a `CONFIG` object at the end of the file), two JSON-LD blocks: `Restaurant` with the full
+  menu and `FAQPage`.
 - `404.html` — GitHub Pages 404 page in the same palette; one script picks the site base path
   so the "home" button works both on the project subpath and on a custom domain.
 - `privacy.html` — personal-data notice for the lead form; linked from the form and the footer,
@@ -73,8 +74,8 @@ Open http://localhost:8080/.
 Verified locally against the files in this branch with a local HTTP server and a headless
 Chromium pass (Python + Playwright; the harness itself is not shipped here):
 
-- 124 of 124 gates green on the tree in this commit.
-- 509.3 KB transferred for the full desktop page over 9 requests; `index.html` is 70,858 bytes.
+- 139 of 139 gates green on the tree in this commit.
+- 508.4 KB transferred for the full desktop page over 9 requests; `index.html` is 69,982 bytes.
 - No horizontal scroll and no clipped element at 320, 375, 768, 1024 and 1440 px; no
   measurable layout shift on the desktop pass.
 - Zero console errors, zero page errors, zero failed or 4xx/5xx responses on `index.html` and
@@ -89,7 +90,8 @@ Chromium pass (Python + Playwright; the harness itself is not shipped here):
 - No style rule targets an element the pages never render.
 - Every absolute URL on every page points at the live origin, the two press articles, Yandex
   Maps or the (dormant) counter.
-- Each gate is mutation-proved: a deliberate regression of the artifact turns it red.
+- Each gate is mutation-proved: 57 of 57 deliberate regressions of the artifact turn the gate
+  they were written for red.
 
 ## Documentation
 
