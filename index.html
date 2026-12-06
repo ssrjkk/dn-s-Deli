@@ -53,7 +53,9 @@ dl{margin:0}
 .skip:focus{left:8px}
 .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 .nowrap{white-space:nowrap}
-section[id],#zayavka{scroll-margin-top:calc(var(--header) + 20px)}
+/* every element with an id is a possible fragment target or focus destination:
+   keep it clear of the sticky header, not just sections */
+[id]{scroll-margin-top:calc(var(--header) + 20px)}
 
 /* ---------- header ---------- */
 .header{position:sticky;top:0;z-index:90;background:rgba(250,247,240,.94);backdrop-filter:blur(14px);
@@ -313,8 +315,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--copper);outline-
 .legal a{text-decoration:none}
 .footer-band{background:var(--burgundy);color:#FBF3E6;padding:11px var(--pad);text-align:center;
   font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-@media(max-width:900px){.footer-col a{display:flex;align-items:center;min-height:44px;padding:0}}
-@media(max-width:760px){.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}.footer-brand a{min-height:44px}}
+@media(max-width:900px){.footer-col a{display:flex;align-items:center;min-height:44px;padding:0}
+  .footer-brand a{min-height:44px}}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
 
 /* ---------- grid overflow guards ---------- */
 .hero-grid,.section-head,.about,.craft-top,.offer,.horeca-grid,.faq-layout{grid-template-columns:repeat(12,minmax(0,1fr))}
@@ -340,6 +343,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--copper);outline-
   .callbar .b1{background:var(--copper);border-color:var(--copper);color:#1C1A17}
   .callbar .b2{background:transparent;color:var(--ink)}
 }
+/* Text links below 24px fail WCAG 2.5.8 Target Size (Minimum). Vertical padding
+   grows the pointer band without moving the glyphs; :clone repeats the padding on
+   every wrapped line, so no line of a multi-line link stays under the floor.
+   Appended last so no earlier equal-specificity rule can outrank it. */
+.fine a,.legal a{padding:9px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* Same rule the page already uses for phone numbers in body copy: keep the number on
+   one line. Growing the band reflowed this line and left a 13px-wide fragment. */
+.legal a[href^="tel"]{white-space:nowrap}
+@media(max-width:900px){.legal a[href^="tel"]{padding:14px 0}}
 </style>
 </head>
 <body>
