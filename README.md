@@ -6,6 +6,8 @@ menu with prices, office lunch delivery, HoReCa supply, contacts.
 ## Live
 
 - GitHub Pages: https://ssrjkk.github.io/dn-s-Deli/
+- The root now serves the light landing. The former dark root is kept in commit `6149451`
+  (tag `backup-dark-root-20261206`) for rollback; the `/v2/` preview folder is gone.
 - Custom domain: `CNAME.example` holds the intended value `dikmansdeli.ru`. Copy it to `CNAME`
   only after the domain is bought and its DNS points at GitHub Pages.
 
@@ -51,8 +53,9 @@ Open http://localhost:8080/.
   placeholder.
 - The Yandex Metrika snippet is in the page but stays dormant: nothing is fetched until a
   counter id is put into `CONFIG.metrikaId`.
-- Dark palette only: background `#0E0D0C`, surface `#151311`, text `#F4F1EA`, muted `#A9A195`,
-  accent `#D4A562`.
+- Light palette only: paper `#FAF7F0`, cream surface `#F3EDE1`, text `#1C1A17`, muted `#524E47`,
+  copper `#B87333`, burgundy `#6E2A2A`; white cards and photos on paper.
+- The landing is indexable. Only `privacy.html` and `404.html` keep `noindex, follow`.
 
 ## Switching to the custom domain
 
@@ -65,7 +68,7 @@ Open http://localhost:8080/.
 2. Copy `CNAME.example` to `CNAME` and commit; enable "Enforce HTTPS" in Pages settings once
    the certificate is issued.
 3. Move the origin in one pass: `LIVE` in the harness, `canonical`, `og:url`, the JSON-LD
-   `url`/`sameAs`, `CONFIG.domain`, `robots.txt` `Sitemap:`, and both `sitemap.xml` URLs.
+   `url`/`sameAs`, `CONFIG.domain`, `robots.txt` `Sitemap:`, and the `sitemap.xml` URL.
    `404.html` needs no change — it derives the base from the request path.
 4. Re-run the local and live gate passes before and after, so nothing is left on the old host.
 
@@ -74,15 +77,15 @@ Open http://localhost:8080/.
 Verified locally against the files in this branch with a local HTTP server and a headless
 Chromium pass (Python + Playwright; the harness itself is not shipped here):
 
-- 139 of 139 gates green on the tree in this commit.
-- 508.4 KB transferred for the full desktop page over 9 requests; `index.html` is 69,982 bytes.
+- 180 of 180 gates green on the tree in this commit.
+- 555.6 KB transferred for the full desktop page over 10 requests; `index.html` is 79,817 bytes.
 - No horizontal scroll and no clipped element at 320, 375, 768, 1024 and 1440 px; no
   measurable layout shift on the desktop pass.
 - Zero console errors, zero page errors, zero failed or 4xx/5xx responses on `index.html` and
   on `404.html`; `privacy.html` renders clean in the live pass.
 - Exactly one `<h1>`; meta description inside 150-170 characters; `canonical`, Open Graph and
-  `theme-color: #0E0D0C` present; JSON-LD parses, its prices trace back to visible menu rows
-  and its FAQ section mirrors the accordion item for item.
+  `theme-color: #FAF7F0` point at the root; JSON-LD parses, its prices trace back to visible
+  menu rows and its FAQ section mirrors the accordion item for item.
 - Every `<img>` has `alt`, every image loads and reserves a box its CSS keeps, every image
   below the hero is `loading="lazy"`, and every `srcset` candidate exists on disk.
 - The shipped font subset contains every glyph the three pages draw, and only weights
