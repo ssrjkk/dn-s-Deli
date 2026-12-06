@@ -22,7 +22,7 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;background:var(--
 h1{font-size:clamp(30px,6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px}
 p{color:var(--muted);margin:0 0 28px;max-width:26.84em} /* em not ch: a `ch` measure rewraps when the fallback face is replaced */
 .btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;text-decoration:none;
-  border-radius:999px;padding:15px 26px;min-height:52px;border:1px solid transparent;margin:0 10px 10px 0}
+  border-radius:2px;padding:15px 26px;min-height:52px;border:1px solid transparent;margin:0 10px 10px 0}
 .b1{background:var(--accent);color:#1C1A17}
 .b2{border-color:var(--line-2);color:var(--text);background:var(--surface)}
 </style>
@@ -38,6 +38,6 @@ p{color:var(--muted);margin:0 0 28px;max-width:26.84em} /* em not ch: a `ch` mea
   <h1>Такой страницы нет</h1>
   <p>Ссылка устарела или в адресе опечатка. Меню, обеды и поставки — на главной.</p>
   <a class="btn b1" href="./">На главную</a>
-  <a class="btn b2" href="tel:+79633124040">Позвонить · +7 963 312-40-40</a>
+  <a class="btn b2" href="tel:+79633124040" data-call>Позвонить · +7 963 312-40-40</a>
 </div></body>
 </html>
