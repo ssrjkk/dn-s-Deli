@@ -3,6 +3,8 @@
 .DS_Store
 *.pdf
 !dikmans-deli-horeca.pdf
+!docs/dikmans-deli-declaration.pdf
+!docs/dikmans-deli-menu.pdf
 *.pptx
 *.docx
 *.xlsx
