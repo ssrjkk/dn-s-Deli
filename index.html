@@ -150,6 +150,7 @@ blockquote:before{content:"«"}blockquote:after{content:"»"}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 30px}
 .chips span{font-size:14px;padding:7px 14px;border-radius:999px;background:var(--smoke);color:var(--cream)}
 .quip{margin-top:14px;font-size:14px;color:var(--muted);font-style:italic}
+.quip a{color:var(--smoke);font-weight:600;padding:4px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 /* lunch */
 .lunch-card{background:var(--smoke);color:var(--cream);border-radius:22px;display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden}
 .lunch-card .t{padding:52px}
@@ -220,6 +221,7 @@ footer{background:var(--dark);color:#B3A492;padding:44px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px}
 footer img{height:36px;width:auto;margin-bottom:12px}
 footer a{color:#EFE6D8;display:inline-flex;align-items:center;min-height:32px;padding:4px 0}
+footer a[hidden]{display:none}
 footer p+p{margin-top:6px}
 .legal[hidden]{display:none}
 .mbar{display:none}
@@ -254,7 +256,7 @@ footer p+p{margin-top:6px}
  .gal img:first-child{grid-column:span 2;grid-row:auto}
  .faq{margin-top:48px;gap:8px}
  .map{min-height:320px}
- .specs dd a,.small a{padding:11px 0}
+ .specs dd a,.small a,.quip a{padding:11px 0}
  footer a{min-height:44px}
  .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:80;background:var(--ink);padding:10px 10px calc(10px + env(safe-area-inset-bottom));gap:8px}
  .mbar a{color:var(--cream);text-align:center;text-decoration:none;font-weight:700;font-size:14px;padding:12px 6px;border-radius:10px;background:#ffffff1a;min-height:44px}
@@ -313,7 +315,7 @@ footer p+p{margin-top:6px}
    <p class="who">Дмитрий Дикман, основатель. До этого — рестораны «Ять» и «Петруша». Мы хотели вернуть курице уважение: сделать из простого цыплёнка деликатес ресторанного вкуса за разумные деньги.</p>
    <div class="press"><span>О нас писали:</span><a href="https://www.sobaka.ru/bars/trends/224142" target="_blank" rel="noopener">Собака.ru</a><a href="https://svoedeloplus.ru/2026/09/08/dikmans-deli-reabilitiroval-kuriczu/" target="_blank" rel="noopener">«Своё дело плюс»</a></div>
   </div>
-  <img src="assets/img/shopfront-800.webp" srcset="assets/img/shopfront-480.webp 480w, assets/img/shopfront-800.webp 800w" sizes="(max-width:900px) 100vw, 540px" width="800" height="600" alt="Точка Дикман’s Deli на Сытном рынке" loading="lazy">
+  <img src="assets/img/founder-oven-1024.webp" srcset="assets/img/founder-oven-600.webp 600w, assets/img/founder-oven-1024.webp 1024w" sizes="(max-width:900px) 100vw, 540px" width="1024" height="768" alt="Дмитрий Дикман у печи «Истома» с томлёными цыплятами" loading="lazy">
  </div>
  <div class="steps">
   <div class="step"><span class="n">01 — Разделка</span><h3>Убираем кости</h3><p>Берём охлаждённого цыплёнка птицефабрики «Северная». Остаются только две косточки голени.</p></div>
@@ -494,7 +496,8 @@ footer p+p{margin-top:6px}
    <p><b>Пн–Пт</b> 11:00–21:00 · <b>Сб–Вс</b> 12:00–21:00</p>
    <p><a href="tel:+79633124040" class="big nowrap" data-call>+7 963 312-40-40</a></p>
    <span class="promo">#sosedi — скидка соседям</span>
-   <div class="cta"><a class="btn btn-y" href="tel:+79633124040" data-call>Позвонить</a><a class="btn btn-o" href="https://yandex.ru/maps/org/dikman_s_deli/69839885342/" target="_blank" rel="noopener">Как пройти</a><a class="btn btn-o" data-tg hidden>Написать в Telegram</a><a class="btn btn-o" data-wa hidden>WhatsApp</a></div>
+   <div class="cta"><a class="btn btn-y" href="tel:+79633124040" data-call>Позвонить</a><a class="btn btn-o" data-wa hidden>WhatsApp</a><a class="btn btn-o" data-tg hidden>Telegram-канал</a><a class="btn btn-o" href="https://yandex.ru/maps/org/dikman_s_deli/69839885342/" target="_blank" rel="noopener">Как пройти</a></div>
+   <p class="quip" data-tg-note hidden>Новости, мероприятия и свежие партии — в <a data-tg>нашем Telegram-канале</a>.</p>
   </div>
   <div class="map"><iframe src="https://yandex.ru/map-widget/v1/org/dikman_s_deli/69839885342/" title="Дикман’s Deli на Яндекс Картах" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
  </div>
@@ -513,7 +516,7 @@ footer p+p{margin-top:6px}
 
 <footer><div class="wrap">
  <div><img src="assets/img/logo-light.png" alt="Дикман’s Deli" width="92" height="36" loading="lazy"><p>© <span id="year">2026</span> Дикман’s Deli · Сытный рынок, Санкт-Петербург</p><p class="legal" data-legal hidden></p></div>
- <div><p>Томлёные цыплята · гриль · обеды · B2B</p><p><a href="tel:+79633124040" class="nowrap" data-call>+7 963 312-40-40</a> · <a href="privacy.html">Политика конфиденциальности</a></p></div>
+ <div><p>Томлёные цыплята · гриль · обеды · B2B</p><p><a href="tel:+79633124040" class="nowrap" data-call>+7 963 312-40-40</a> · <a data-tg hidden>Telegram-канал</a><span data-tg-sep hidden> · </span><a data-wa hidden>WhatsApp</a><span data-wa-sep hidden> · </span><a href="privacy.html">Политика конфиденциальности</a></p></div>
 </div></footer>
 <nav class="mbar" aria-label="Быстрая связь"><a href="tel:+79633124040" data-call>Позвонить</a><a href="#menu" data-mbar-msg>Меню</a><a href="https://yandex.ru/maps/org/dikman_s_deli/69839885342/" target="_blank" rel="noopener">Маршрут</a></nav>
 
@@ -924,7 +927,8 @@ footer p+p{margin-top:6px}
   ]
  },
  "sameAs": [
-  "https://yandex.ru/maps/org/dikman_s_deli/69839885342/"
+  "https://yandex.ru/maps/org/dikman_s_deli/69839885342/",
+  "https://t.me/dikmansdelinarynke"
  ]
 }
 </script>
@@ -983,8 +987,8 @@ document.documentElement.classList.remove('no-js');
   /* ---- ЕДИНЫЙ КОНФИГ. Пустые поля на сайт не выводятся. ---- */
   var CONFIG = {
     email: 'dikman777@mail.ru',        // куда собирается письмо с заявкой (из декларации ЕАЭС)
-    telegram: '',                      // ник без @, например 'dikmansdeli' — включит кнопки Telegram
-    whatsapp: '',                      // номер только цифрами, например '79633124040' — включит WhatsApp
+    telegram: 'dikmansdelinarynke',    // канал с новостями и мероприятиями (без @)
+    whatsapp: '79119287872',           // WhatsApp Дмитрия (только цифры)
     legalName: 'ИП Афанасьев Максим Станиславович', // как в декларации ЕАЭС
     ogrn: '326784700155301',           // ОГРНИП из декларации
     inn: '',
@@ -1026,10 +1030,16 @@ document.documentElement.classList.remove('no-js');
   /* мессенджеры */
   var tg = String(CONFIG.telegram || '').replace(/^@/, '').trim();
   var wa = String(CONFIG.whatsapp || '').replace(/\D/g, '');
-  if (tg) document.querySelectorAll('[data-tg]').forEach(function(a){ a.href = 'https://t.me/' + tg; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; });
-  if (wa) document.querySelectorAll('[data-wa]').forEach(function(a){ a.href = 'https://wa.me/' + wa; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; });
+  if (tg) {
+    document.querySelectorAll('[data-tg]').forEach(function(a){ a.href = 'https://t.me/' + tg; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; });
+    document.querySelectorAll('[data-tg-note],[data-tg-sep]').forEach(function(el){ el.hidden = false; });
+  }
+  if (wa) {
+    document.querySelectorAll('[data-wa]').forEach(function(a){ a.href = 'https://wa.me/' + wa; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; });
+    document.querySelectorAll('[data-wa-sep]').forEach(function(el){ el.hidden = false; });
+  }
   var mm = document.querySelector('[data-mbar-msg]');
-  if (mm && (tg || wa)) { mm.textContent = tg ? 'Telegram' : 'WhatsApp'; mm.href = tg ? 'https://t.me/' + tg : 'https://wa.me/' + wa; mm.target = '_blank'; mm.rel = 'noopener'; }
+  if (mm && (wa || tg)) { mm.textContent = wa ? 'WhatsApp' : 'Telegram'; mm.href = wa ? 'https://wa.me/' + wa : 'https://t.me/' + tg; mm.target = '_blank'; mm.rel = 'noopener'; }
 
   /* вкладки меню */
   var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
