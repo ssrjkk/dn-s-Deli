@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Политика обработки персональных данных — Дикман’s Deli</title>
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#F5EFE4">
@@ -13,7 +13,7 @@
 :root{color-scheme:light;--cream:#F5EFE4;--surface:#FFFFFF;--ink:#1E1A17;--muted:#62574D;--smoke:#5A2E1F;--line:#D8CCB8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:16.5px;line-height:1.65}
-.wrap{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.wrap{max-width:760px;margin:0 auto;padding:max(40px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(80px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
 a{color:var(--smoke)}
 .back{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;text-decoration:none;color:var(--smoke);margin-bottom:28px;min-height:44px}
 h1{font-family:Unbounded,sans-serif;font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}

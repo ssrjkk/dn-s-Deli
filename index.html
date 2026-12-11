@@ -2,7 +2,9 @@
 <html lang="ru" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- site by ssrjkk -->
+<meta name="author" content="site by ssrjkk">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Томлёные и жареные цыплята Дикман’s Deli — Сытный рынок</title>
 <meta name="description" content="Томлёные и жареные цыплята, обеды в офис и готовые закуски для баров и кафе без кухни. Дикман’s Deli на Сытном рынке, Санкт-Петербург, Сытнинская ул., 4П.">
 <meta name="theme-color" content="#F5EFE4">
@@ -33,15 +35,15 @@
 @font-face{font-family:Unbounded;src:url(assets/fonts/unbounded-var.woff2) format('woff2');font-weight:500 800;font-display:swap}
 @font-face{font-family:Manrope;src:url(assets/fonts/manrope-var.woff2) format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:'IBM Plex Mono';src:url(assets/fonts/plexmono-500.woff2) format('woff2');font-weight:500;font-display:swap}
-:root{--cream:#F5EFE4;--cream2:#EDE4D3;--smoke:#5A2E1F;--mustard:#D9A23B;--ink:#1E1A17;--muted:#62574D;--dark:#17120F;--dark2:#221B16;--line:#D8CCB8;--r:14px;--hh:68px}
+:root{--cream:#F5EFE4;--cream2:#EDE4D3;--smoke:#5A2E1F;--mustard:#D9A23B;--ink:#1E1A17;--muted:#62574D;--dark:#17120F;--dark2:#221B16;--line:#D8CCB8;--r:14px;--hh:68px;--hdr-h:calc(var(--hh) + env(safe-area-inset-top))}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--cream);overflow-x:clip;scroll-padding-top:calc(var(--hdr-h) + 16px)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{font-family:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.nav-open{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 ul{list-style:none}
-[id]{scroll-margin-top:calc(var(--hh) + 16px)}
 :focus-visible{outline:2px solid var(--mustard);outline-offset:3px}
 .skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--ink);color:var(--cream);padding:10px 16px;font-weight:700;border-radius:8px}
 .skip:focus{left:8px}
@@ -59,7 +61,13 @@ section{padding:96px 0}
 .btn-o{border:1.5px solid currentColor;background:none;color:inherit}
 .btn-d{background:var(--ink);color:var(--cream);border:0}
 /* header */
-.hdr{position:sticky;top:0;z-index:90;background:rgba(245,239,228,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr{position:sticky;top:0;z-index:90;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background:var(--cream);border-bottom:1px solid var(--line)}
+@supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
+ @media(min-width:961px) and (hover:hover){
+  .hdr{background:rgba(245,239,228,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ }
+}
+body.nav-open .hdr{position:fixed;top:0;left:0;right:0;background:var(--cream);-webkit-backdrop-filter:none;backdrop-filter:none}
 .hdr .wrap{display:flex;align-items:center;gap:24px;height:var(--hh)}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none;min-height:44px}
 .logo img{height:40px;width:auto}
@@ -74,7 +82,7 @@ section{padding:96px 0}
 .burger[aria-expanded="true"] .x{display:block}
 .burger[aria-expanded="true"] .b{display:none}
 /* hero */
-.hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;color:#fff;padding:0;overflow:hidden;background:#3b2a20}
+.hero{position:relative;min-height:min(88vh,860px);min-height:min(88svh,860px);min-height:min(88dvh,860px);display:flex;align-items:flex-end;color:#fff;padding:0;overflow:hidden;background:#3b2a20}
 .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.2) 0%,rgba(20,14,10,.45) 45%,rgba(20,14,10,.88))}
 .hero .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:64px;width:100%}
@@ -238,8 +246,8 @@ footer p+p{margin-top:6px}
 @media(max-width:960px){
  .burger{display:inline-flex}
  .tel{display:none}
- .hdr{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--cream)}
- .nav{position:fixed;left:0;right:0;top:var(--hh);bottom:0;margin:0;background:var(--cream);flex-direction:column;gap:0;padding:12px 24px 120px;font-size:22px;overflow:auto;border-top:1px solid var(--line);visibility:hidden;opacity:0;transition:opacity .15s,visibility 0s .15s}
+ .hdr{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--cream)}
+ .nav{position:fixed;left:0;right:0;top:var(--hdr-h);bottom:0;height:calc(100svh - var(--hdr-h));height:calc(100dvh - var(--hdr-h));z-index:89;margin:0;background:var(--cream);flex-direction:column;gap:0;padding:12px max(24px,env(safe-area-inset-right)) calc(120px + max(env(safe-area-inset-bottom),12px)) max(24px,env(safe-area-inset-left));font-size:22px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line);visibility:hidden;opacity:0;transition:opacity .15s,visibility 0s .15s}
  .nav[data-open="true"]{visibility:visible;opacity:1;transition-delay:0s}
  .nav a{padding:16px 0;border-bottom:1px solid var(--line)}
  .nav .tel-m{display:block;font-family:'IBM Plex Mono',monospace;color:var(--smoke)}
@@ -262,10 +270,10 @@ footer p+p{margin-top:6px}
  .map{min-height:320px}
  .specs dd a,.small a,.quip a{padding:11px 0}
  footer a{min-height:44px}
- .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:80;background:var(--ink);padding:10px 10px calc(10px + env(safe-area-inset-bottom));gap:8px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:80;background:var(--ink);padding:10px max(10px,env(safe-area-inset-right)) max(env(safe-area-inset-bottom),12px) max(10px,env(safe-area-inset-left));gap:8px}
  .mbar a{color:var(--cream);text-align:center;text-decoration:none;font-weight:700;font-size:14px;padding:12px 6px;border-radius:10px;background:#ffffff1a;min-height:44px}
  .mbar a:first-child{background:var(--mustard);color:var(--ink)}
- footer{padding-bottom:110px}
+ footer{padding-bottom:calc(104px + max(env(safe-area-inset-bottom),12px))}
 }
 @media(max-width:560px){
  .wrap{padding:0 18px}
@@ -1080,20 +1088,63 @@ document.documentElement.classList.remove('no-js');
     });
   });
 
-  /* бургер */
+  /* синхронизация высоты шапки (вкл. safe-area / visualViewport в WebView) */
+  var hdr = document.querySelector('.hdr');
+  function syncHdr(){
+    if (!hdr) return;
+    var h = Math.round(hdr.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--hdr-h', h + 'px');
+  }
+  syncHdr();
+  window.addEventListener('resize', syncHdr);
+  window.addEventListener('orientationchange', function(){ setTimeout(syncHdr, 120); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', syncHdr);
+
+  /* бургер: блокировка скролла без прыжка на iOS/WebView */
   var burger = document.getElementById('burger'), nav = document.getElementById('nav');
   var inertEls = [document.getElementById('main'), document.querySelector('footer'), document.querySelector('.mbar'), document.querySelector('.skip')];
+  var savedY = 0, navOpen = false;
   function setNav(open){
+    if (open === navOpen) return;
+    navOpen = open;
     nav.setAttribute('data-open', open ? 'true' : 'false');
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     burger.setAttribute('aria-label', open ? 'Закрыть меню сайта' : 'Открыть меню сайта');
-    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      syncHdr();
+      savedY = window.scrollY || window.pageYOffset || 0;
+      document.body.classList.add('nav-open');
+      document.body.style.top = (-savedY) + 'px';
+      nav.scrollTop = 0;
+    } else {
+      document.body.classList.remove('nav-open');
+      document.body.style.top = '';
+      var root = document.documentElement;
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      void root.offsetHeight;
+      window.scrollTo(0, savedY);
+      requestAnimationFrame(function(){ root.style.scrollBehavior = prev; });
+    }
     inertEls.forEach(function(el){ if (el) el.inert = open; });
   }
-  burger.addEventListener('click', function(){ setNav(nav.getAttribute('data-open') !== 'true'); });
-  nav.addEventListener('click', function(e){ if (e.target.closest('a')) setNav(false); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && nav.getAttribute('data-open') === 'true') { setNav(false); burger.focus(); } });
-  window.addEventListener('resize', function(){ if (window.innerWidth > 960) setNav(false); });
+  burger.addEventListener('click', function(){ setNav(!navOpen); });
+  nav.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) === '#') {
+      e.preventDefault();
+      var target = document.getElementById(href.slice(1));
+      setNav(false);
+      if (target) target.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+      if (history.replaceState) history.replaceState(null, '', href);
+    } else {
+      setNav(false);
+    }
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && navOpen) { setNav(false); burger.focus({preventScroll:true}); } });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 960 && navOpen) setNav(false); });
 
   /* заявка: письмо в почтовом клиенте + копия текста */
   var form = document.getElementById('zayavka'), msg = document.getElementById('lead-msg');

@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Страница не найдена — Дикман’s Deli</title>
 <meta name="description" content="Страница не найдена. Меню с ценами, обеды в офис и поставки HoReCa — на главной Дикман’s Deli на Сытном рынке в Санкт-Петербурге.">
 <meta name="robots" content="noindex, follow">
@@ -15,9 +15,9 @@
 @font-face{font-family:'IBM Plex Mono';src:url('assets/fonts/plexmono-500.woff2') format('woff2');font-weight:500;font-display:swap}
 :root{color-scheme:light;--cream:#F5EFE4;--smoke:#5A2E1F;--mustard:#D9A23B;--ink:#1E1A17;--muted:#62574D;--line:#D8CCB8}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;background:var(--cream);color:var(--ink);
+body{margin:0;min-height:100vh;min-height:-webkit-fill-available;min-height:100svh;min-height:100dvh;display:flex;align-items:center;background:var(--cream);color:var(--ink);
   font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6}
-.wrap{max-width:640px;margin:0 auto;padding:40px 24px}
+.wrap{max-width:640px;margin:0 auto;padding:max(40px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
 .logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .logo img{height:44px;width:auto;display:block}
 .logo .masc{height:54px}
