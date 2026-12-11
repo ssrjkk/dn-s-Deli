@@ -2,39 +2,42 @@
 
 **English** · [Русский](README.ru.md)
 
-Static landing page for **Дикман’s Deli** — a delicatessen kitchen at Sytny Market (Saint Petersburg) serving slow-cooked boneless chicken, rotisserie grill, office lunches, and ready-to-serve B2B supplies for bars, cafes without a kitchen, and retail.
+Production static website for **Дикман’s Deli** — a delicatessen kitchen at Sytny Market (Saint Petersburg) specializing in slow-cooked boneless chicken, rotisserie grill, office lunches, and ready-to-serve B2B supplies for bars, cafes without a kitchen, and retail.
 
-**Live site:** https://ssrjkk.github.io/dn-s-Deli/
+**Live website:** https://dikmansdeli.ru/
 
-[![Dikman’s Deli landing page preview](assets/preview.webp)](https://ssrjkk.github.io/dn-s-Deli/)
+[![Dikman’s Deli — live website preview](assets/preview.webp)](https://dikmansdeli.ru/)
 
-## Highlights
+## What Was Built
 
-- **Single-file, zero-dependency architecture** — plain HTML, inline CSS/JS, no build step, no bundler, no external CSS/JS CDNs.
+- **Design & Content** — warm delicatessen palette (`#F5EFE4` / `#5A2E1F` / `#D9A23B`) with a dedicated dark B2B section (`#17120F`), brand logo & mascot, founder story with portrait and ISTOMA oven kitchen photography, 5-flavor showcase, `#sosedi` promo banner, and winter street-facade gallery.
+- **Menu & Ordering Flow** — featured hits + 5 accessible category tabs (30 items, keyboard arrow navigation, full `no-js` fallback for crawlers) + downloadable 2-page A4 print menu PDF, pre-order kulinaria, and office lunch offer («6th lunch free»).
+- **B2B / HoReCa** — dedicated dark screen for bars, cafes without a kitchen, and retail (min. order from 10,000 ₽), embedded EAC Declaration of Conformity card & PDF, custom 4-page A4 HoReCa presentation PDF, XLSX terms & order workbook, and a validated lead form.
+- **Contacts & Navigation** — street-level Yandex Maps widget, Telegram channel, WhatsApp, FAQ accordion, responsive mobile drawer with `inert` background lock, and a sticky mobile action bar (`Call / WhatsApp / Route`).
+
+## Engineering Highlights
+
+- **Zero dependencies & zero build step** — pure HTML, inline CSS/JS, no frameworks, no bundlers, no external CSS/JS CDNs.
 - **Locally hosted typography** — subsetted WOFF2 files (`Unbounded`, `Manrope`, `IBM Plex Mono`) covering 100% of rendered glyphs with zero requests to Google Fonts.
-- **Responsive photography** — adaptive `.webp` sets (`srcset`/`sizes`) with explicit dimensions and `aspect-ratio` to prevent layout shift.
-- **Full product & B2B flow**:
-  - Full-bleed hero, `#sosedi` promo banner, founder story with portrait & kitchen photography, 5-flavor showcase;
-  - Featured menu hits + 5 accessible category tabs (keyboard arrow navigation, all 30 items visible in `no-js` mode) + downloadable 2-page A4 print menu PDF;
-  - Pre-order kulinaria, office lunch promo («6th lunch free»), and a dedicated dark B2B section with EAC declaration card, HoReCa PDF presentation, XLSX order/terms sheet, and validated lead form;
-  - Gallery, live Yandex Maps widget, Telegram channel & WhatsApp links, FAQ accordion, mobile drawer with `inert` background lock, and sticky mobile action bar.
-- **SEO & Accessibility** — clean Cyrillic branding in metadata, Open Graph + Twitter Cards, `Restaurant` (with `geo`, `sameAs`, and 30-item `hasMenu`) and `FAQPage` JSON-LD, WCAG AA contrast across the entire page, verified across 13 device profiles (`320px`–`1920px`, portrait & landscape).
+- **Responsive media** — adaptive `.webp` sets (`srcset`/`sizes`) with explicit dimensions and `aspect-ratio` to prevent layout shift.
+- **SEO & Accessibility** — clean Cyrillic metadata, Open Graph + Twitter Cards, `Restaurant` (with `geo`, `sameAs`, and 30-item `hasMenu`) and `FAQPage` JSON-LD, WCAG AA contrast across the page, verified across 13 device profiles (`320px`–`1920px`, portrait & landscape).
+- **Production deployment** — hosted on REG.RU (`https://dikmansdeli.ru/`) with Let’s Encrypt SSL, HTTP→HTTPS 301 redirect, and branded `404.html`.
 
 ## Project Structure
 
 | Path | Purpose |
 |---|---|
-| `index.html` | Complete landing page (markup, styles, scripts, `CONFIG`, JSON-LD) |
-| `404.html` | Branded 404 page with dynamic `<base>` for both subpath and custom domain |
+| `index.html` | Complete landing page (markup, inline CSS/JS, `CONFIG`, JSON-LD) |
+| `404.html` | Branded 404 error page |
 | `privacy.html` | Personal data policy (152-FZ), excluded from search indexing |
 | `assets/fonts/` | Local WOFF2 subsets (`Unbounded`, `Manrope`, `IBM Plex Mono`) + `OFL.txt` |
-| `assets/img/` | Brand logo, mascot, founder & kitchen photography, and dish `.webp` sets |
+| `assets/img/` | Logo, mascot, founder & kitchen photography, winter shopfront, and dish `.webp` sets |
 | `assets/og.jpg`, `favicon-48.png`, `apple-touch-icon.png` | 1200×630 Open Graph preview card and site icons |
 | `dikmans-deli-horeca.pdf` | 4-page A4 B2B commercial presentation |
 | `dikmans-price-2026.xlsx` | B2B terms and office lunch order workbook |
 | `docs/dikmans-deli-declaration.pdf` | EAC Declaration of Conformity (valid through 01.06.2029) |
 | `docs/dikmans-deli-menu.pdf` | Printable 2-page A4 menu |
-| `robots.txt`, `sitemap.xml`, `.nojekyll`, `CNAME.example` | Search engine and GitHub Pages configuration |
+| `robots.txt`, `sitemap.xml` | Search engine directives |
 
 ## Local Preview
 
@@ -43,16 +46,6 @@ python -m http.server 8080
 ```
 
 Open http://localhost:8080/.
-
-## Custom Domain Migration (`dikmansdeli.ru`)
-
-Target domain config is prepared in `CNAME.example`:
-
-1. Point DNS at the registrar: `A` records (`185.199.108.153` – `185.199.111.153`), `AAAA` (`2606:50c0:8000::153` – `8003::153`), and `www` `CNAME` → `ssrjkk.github.io` (keep existing `MX` records untouched).
-2. Copy `CNAME.example` → `CNAME` and replace `https://ssrjkk.github.io/dn-s-Deli/` with `https://dikmansdeli.ru/` in `index.html`, `robots.txt`, and `sitemap.xml`.
-3. Enable **Enforce HTTPS** in GitHub Pages settings.
-
-*(Previous dark root version is preserved at commit `6149451`, tag `backup-dark-root-20261206`.)*
 
 ## Documentation & License
 

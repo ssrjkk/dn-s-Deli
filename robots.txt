@@ -1,9 +1,5 @@
 User-agent: *
 Allow: /
-# Страница политики закрыта от индексации мета-тегом noindex; строки ниже — страховка
-# на случай, если robots.txt читают до обхода страниц. Пути даны и для префикса проекта,
-# и для корня домена, куда сайт переедет при смене адреса.
-Disallow: /dn-s-Deli/privacy.html
 Disallow: /privacy.html
 
-Sitemap: https://ssrjkk.github.io/dn-s-Deli/sitemap.xml
+Sitemap: https://dikmansdeli.ru/sitemap.xml
