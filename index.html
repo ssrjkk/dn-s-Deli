@@ -37,9 +37,10 @@
 @font-face{font-family:'IBM Plex Mono';src:url(assets/fonts/plexmono-500.woff2) format('woff2');font-weight:500;font-display:swap}
 :root{--cream:#F5EFE4;--cream2:#EDE4D3;--smoke:#5A2E1F;--mustard:#D9A23B;--ink:#1E1A17;--muted:#62574D;--dark:#17120F;--dark2:#221B16;--line:#D8CCB8;--r:14px;--hh:68px;--hdr-h:calc(var(--hh) + env(safe-area-inset-top))}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--cream);overflow-x:clip;scroll-padding-top:calc(var(--hdr-h) + 16px)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--cream);scroll-padding-top:calc(var(--hdr-h) + 16px)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{font-family:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{font-family:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+main,footer{overflow-x:clip}
 body.nav-open{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -61,7 +62,7 @@ section{padding:96px 0}
 .btn-o{border:1.5px solid currentColor;background:none;color:inherit}
 .btn-d{background:var(--ink);color:var(--cream);border:0}
 /* header */
-.hdr{position:sticky;top:0;z-index:90;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background:var(--cream);border-bottom:1px solid var(--line)}
+.hdr{position:-webkit-sticky;position:sticky;top:0;z-index:90;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background:var(--cream);border-bottom:1px solid var(--line)}
 @supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
  @media(min-width:961px) and (hover:hover){
   .hdr{background:rgba(245,239,228,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
