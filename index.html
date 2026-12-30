@@ -497,11 +497,12 @@ footer p+p{margin-top:6px}
   </div>
   <form id="zayavka" novalidate>
    <h3>Получить цену и образцы</h3>
-   <label class="f">Имя и заведение<input id="f-name" required name="name" autocomplete="name" placeholder="Анна, бар «Соседи»"></label>
-   <label class="f">Телефон<input id="f-phone" required name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00"></label>
-   <label class="f">Кто вы<select name="type"><option>Бар</option><option>Кафе без кухни</option><option>Магазин</option><option>Кулинария</option><option>Обеды в офис</option><option>Другое</option></select></label>
-   <label class="f">Комментарий<textarea name="msg" rows="3" placeholder="Объём, вкусы, вопросы"></textarea></label>
-   <button class="btn btn-y" type="submit">Отправить заявку</button>
+   <label class="f">Имя и заведение<input id="f-name" disabled required name="name" autocomplete="name" placeholder="Анна, бар «Соседи»"></label>
+   <label class="f">Телефон<input id="f-phone" disabled required name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00"></label>
+   <label class="f">Кто вы<select name="type" disabled><option>Бар</option><option>Кафе без кухни</option><option>Магазин</option><option>Кулинария</option><option>Обеды в офис</option><option>Другое</option></select></label>
+   <label class="f">Комментарий<textarea name="msg" disabled rows="3" placeholder="Объём, вкусы, вопросы"></textarea></label>
+   <button class="btn btn-y" type="submit" disabled>Отправить заявку</button>
+   <noscript><p class="small">Для подготовки письма включите JavaScript или позвоните нам по номеру ниже.</p></noscript>
    <p class="msg" id="lead-msg" role="status" aria-live="polite"></p>
    <p class="small">Или позвоните: <a href="tel:+79633124040" class="nowrap" data-call>+7 963 312-40-40</a>. Отправляя заявку, вы соглашаетесь с <a href="privacy.html">политикой обработки персональных данных</a>.</p>
   </form>
@@ -1189,6 +1190,8 @@ document.documentElement.classList.remove('no-js');
       show('Заявка скопирована. Позвоните по номеру ' + phone + ' — оформим по телефону.', true);
     }
   });
+  // Не допускаем стандартную отправку формы с личными данными в URL, если JS не загрузился.
+  form.querySelectorAll('[disabled]').forEach(function(control){ control.disabled = false; });
 })();
 </script>
 </body>
