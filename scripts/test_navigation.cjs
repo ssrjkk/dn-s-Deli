@@ -36,6 +36,23 @@ const origin = new URL(base).origin;
       assert.equal(await focused(burger), true, 'Escape returns focus to the menu trigger');
       await page.close();
     }
+    for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 720 }]) {
+      const page = await browser.newPage({ viewport, javaScriptEnabled: false, reducedMotion: 'reduce', serviceWorkers: 'block' });
+      await page.route('**/*', route => {
+        const request = route.request();
+        return new URL(request.url()).origin === origin && request.method() === 'GET'
+          ? route.continue() : route.abort();
+      });
+      await page.goto(base);
+      const menu = page.locator('#nav a[href="#menu"]');
+      assert.equal(await menu.isVisible(), true, 'no-JS mobile navigation must keep actual links reachable');
+      assert.equal(await page.locator('#burger').isVisible(), false, 'a disabled-script page must not expose a nonfunctional menu button');
+      await menu.press('Enter');
+      assert.equal(new URL(page.url()).hash, '#menu');
+      const bounds = await page.locator('#menu').boundingBox();
+      assert(bounds && bounds.y < viewport.height && bounds.y + bounds.height > 0, 'native anchor scroll reaches the destination');
+      await page.close();
+    }
     console.log('Navigation keyboard regressions passed at 320 and 390 px');
   } finally {
     await browser.close();
