@@ -56,3 +56,5 @@ Open http://localhost:8080/.
 ## Author
 
 Sergey Sitnikov — [Portfolio](https://ssrjkk.github.io/)
+
+**Optional analytics:** when a Metrica counter is configured, `lead_handoff_attempt` measures a valid form handoff attempt only. Clipboard success only means the draft was copied; the static site cannot confirm delivery of an email or a completed lead. No counter is configured by default.

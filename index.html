@@ -1180,8 +1180,10 @@ document.documentElement.classList.remove('no-js');
   /* заявка: письмо в почтовом клиенте + копия текста */
   var form = document.getElementById('zayavka'), msg = document.getElementById('lead-msg');
   function show(t, ok){ msg.textContent = t; msg.setAttribute('data-show', 'true'); msg.setAttribute('data-ok', ok ? 'true' : 'false'); }
+  var leadAttempt = 0;
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    var attempt = ++leadAttempt;
     var d = new FormData(form);
     var name = String(d.get('name') || '').trim(), tel = String(d.get('phone') || '').trim();
     var digits = tel.replace(/\D/g, '');
@@ -1195,12 +1197,14 @@ document.documentElement.classList.remove('no-js');
         ? Promise.resolve(navigator.clipboard.writeText(text)).then(function(){ return true; }, function(){ return false; })
         : Promise.resolve(false);
     } catch (err) { copied = Promise.resolve(false); }
-    goal('lead_submit');
+    // A client-side handoff is not a delivered message or a confirmed lead.
+    goal('lead_handoff_attempt');
     if (CONFIG.email) {
       window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Заявка с сайта: ' + d.get('type')) + '&body=' + encodeURIComponent(text);
       show('Открываем почту с готовой заявкой. Если письмо не открылось — позвоните: ' + phone, true);
     } else {
       copied.then(function(ok) {
+        if (attempt !== leadAttempt) return;
         if (ok) show('Заявка скопирована. Позвоните по номеру ' + phone + ' — оформим по телефону.', true);
         else show('Не удалось скопировать заявку. Позвоните по номеру ' + phone, false);
       });
