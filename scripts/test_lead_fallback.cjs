@@ -59,6 +59,27 @@ const origin = new URL(base).origin;
     await page.waitForFunction(() => document.querySelector('#lead-msg').getAttribute('data-ok') === 'false');
     assert.equal(await message.textContent(), latestError, 'an old clipboard result cannot overwrite newer validation feedback');
     assert.deepEqual(await page.evaluate(() => window.goals), ['lead_handoff_attempt', 'lead_handoff_attempt', 'lead_handoff_attempt']);
+    // An optional analytics adapter must never prevent the validated local handoff.
+    await page.evaluate(() => {
+      window.deferClipboard = false;
+      window.ym = () => { throw new Error('synthetic blocked analytics adapter'); };
+    });
+    await phone.fill('+7 (900) 000-00-00');
+    await form.evaluate(element => element.requestSubmit());
+    await message.filter({ hasText: '\u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u0430' }).waitFor({ timeout: 3000 });
+    assert.equal(await message.getAttribute('data-ok'), 'true', 'optional analytics failure cannot interrupt the clipboard handoff');
+    const broken = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
+    await broken.route('**/*', route => {
+      if (new URL(route.request().url()).origin !== origin || route.request().method() !== 'GET') return route.abort();
+      if (route.request().isNavigationRequest()) return route.fulfill({ contentType: 'text/html; charset=utf-8', body: fixture });
+      return route.continue();
+    });
+    await broken.addInitScript(() => { window.ym = () => { throw Error('synthetic failed analytics initialization'); }; });
+    await broken.goto(base);
+    assert.equal(await broken.locator('#f-name').isEnabled(), true, 'optional analytics initialization cannot disable the lead form');
+    await broken.locator('#burger').click();
+    assert.equal(await broken.locator('#burger').getAttribute('aria-expanded'), 'true');
+    await broken.close();
     console.log('Local lead validation and clipboard fallback passed');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -1046,13 +1046,19 @@ document.documentElement.classList.remove('no-js');
 
   /* Метрика — только если задан номер */
   var MID = String(CONFIG.metrikaId || '').trim();
-  function goal(n){ if (MID && typeof window.ym === 'function') window.ym(Number(MID), 'reachGoal', n); }
+  function goal(n){
+    if (!/^\d+$/.test(MID) || typeof window.ym !== 'function') return;
+    try { window.ym(Number(MID), 'reachGoal', n); }
+    catch (err) { /* optional analytics must never interrupt a visitor action */ }
+  }
   if (/^\d+$/.test(MID)) {
-    window.ym = window.ym || function(){ (window.ym.a = window.ym.a || []).push(arguments); };
-    window.ym.l = Date.now();
-    window.ym(Number(MID), 'init', {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:false});
-    var tag = document.createElement('script'); tag.async = true; tag.src = 'https://mc.yandex.ru/metrika/tag.js';
-    document.head.appendChild(tag);
+    try {
+      window.ym = window.ym || function(){ (window.ym.a = window.ym.a || []).push(arguments); };
+      window.ym.l = Date.now();
+      window.ym(Number(MID), 'init', {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:false});
+      var tag = document.createElement('script'); tag.async = true; tag.src = 'https://mc.yandex.ru/metrika/tag.js';
+      document.head.appendChild(tag);
+    } catch (err) { /* navigation and lead form remain available without analytics */ }
     document.addEventListener('click', function(e){
       var n = e.target.closest && e.target.closest('[data-call],[data-file]');
       if (!n) return;
