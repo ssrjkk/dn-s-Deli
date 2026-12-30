@@ -1186,16 +1186,24 @@ document.documentElement.classList.remove('no-js');
     var name = String(d.get('name') || '').trim(), tel = String(d.get('phone') || '').trim();
     var digits = tel.replace(/\D/g, '');
     if (name.length < 2) { show('Укажите имя и заведение — как к вам обращаться.', false); form.name.focus(); return; }
-    if (digits.length < 10 || digits.length > 11) { show('Проверьте телефон: нужно 10 цифр или 11 с кодом страны.', false); form.phone.focus(); return; }
+    if (!/^\+?[\d()\s.-]+$/.test(tel) || digits.length < 10 || digits.length > 11) { show('Проверьте телефон: нужно 10 цифр или 11 с кодом страны.', false); form.phone.focus(); return; }
     var text = ['Заявка с сайта Дикман’s Deli', 'Имя и заведение: ' + name, 'Телефон: ' + tel,
       'Кто: ' + d.get('type'), 'Комментарий: ' + (String(d.get('msg') || '').trim() || '—')].join('\n');
-    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function(){});
+    var copied;
+    try {
+      copied = navigator.clipboard && navigator.clipboard.writeText
+        ? Promise.resolve(navigator.clipboard.writeText(text)).then(function(){ return true; }, function(){ return false; })
+        : Promise.resolve(false);
+    } catch (err) { copied = Promise.resolve(false); }
     goal('lead_submit');
     if (CONFIG.email) {
       window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Заявка с сайта: ' + d.get('type')) + '&body=' + encodeURIComponent(text);
       show('Открываем почту с готовой заявкой. Если письмо не открылось — позвоните: ' + phone, true);
     } else {
-      show('Заявка скопирована. Позвоните по номеру ' + phone + ' — оформим по телефону.', true);
+      copied.then(function(ok) {
+        if (ok) show('Заявка скопирована. Позвоните по номеру ' + phone + ' — оформим по телефону.', true);
+        else show('Не удалось скопировать заявку. Позвоните по номеру ' + phone, false);
+      });
     }
   });
   // Не допускаем стандартную отправку формы с личными данными в URL, если JS не загрузился.
