@@ -1134,15 +1134,23 @@ document.documentElement.classList.remove('no-js');
       document.body.classList.remove('nav-open');
     }
     inertEls.forEach(function(el){ if (el) el.inert = open; });
+    if (open) {
+      var firstLink = nav.querySelector('a[href]');
+      if (firstLink) firstLink.focus({preventScroll:true});
+    }
   }
   function scrollToTarget(href){
     var beh = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    var target = document.getElementById(href.slice(1));
+    if (!target) return;
+    // Keep keyboard and screen-reader position in the destination section.
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({preventScroll:true});
     if (href === '#top' && scroller && window.innerWidth <= 960) {
       scroller.scrollTo({top: 0, behavior: beh});
       return;
     }
-    var target = document.getElementById(href.slice(1));
-    if (target) target.scrollIntoView({behavior: beh, block: 'start'});
+    target.scrollIntoView({behavior: beh, block: 'start'});
   }
   burger.addEventListener('click', function(){ setNav(!navOpen); });
   nav.addEventListener('click', function(e){
