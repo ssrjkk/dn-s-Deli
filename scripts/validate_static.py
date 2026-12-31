@@ -28,9 +28,15 @@ class Page(HTMLParser):
         self.json_ld = []
         self.collect_json_ld = False
         self.in_style = False
+        self.in_lead_form = False
+        self.lead_controls = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "form" and attrs.get("id") == "zayavka":
+            self.in_lead_form = True
+        if self.in_lead_form and tag in ("input", "textarea", "select", "button"):
+            self.lead_controls.append((attrs.get("name") or attrs.get("type"), "disabled" in attrs))
         if tag == "style":
             self.in_style = True
         if identifier := attrs.get("id"):
@@ -53,6 +59,8 @@ class Page(HTMLParser):
             self.collect_json_ld = True
 
     def handle_endtag(self, tag):
+        if tag == "form":
+            self.in_lead_form = False
         if tag == "script":
             self.collect_json_ld = False
         elif tag == "style":
@@ -77,6 +85,13 @@ def main():
         page = pages[filename] = Page()
         page.feed(source)
         page.close()
+        if filename == "index.html":
+            # Without the submit handler, HTML defaults to GET (private values
+            # in the URL/history/logs). The fields must be disabled until JS
+            # has installed the mailto-only handler.
+            expected = {"name", "phone", "type", "msg", "submit"}
+            if {name for name, disabled in page.lead_controls if disabled} != expected:
+                errors.append("lead form controls must be disabled before its submit handler initializes")
         for duplicate in sorted(page.duplicates):
             errors.append(f"{filename}: duplicate ID {duplicate!r}")
 

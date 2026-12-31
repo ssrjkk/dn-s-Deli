@@ -258,6 +258,16 @@ footer p+p{margin-top:6px}
  .nav a{padding:16px 0;border-bottom:1px solid var(--line)}
  .nav .tel-m{display:block;font-family:'IBM Plex Mono',monospace;color:var(--smoke)}
 }
+/* Without JavaScript, keep normal document scrolling and static navigation. */
+@media(max-width:960px){
+ .no-js,.no-js body{height:auto;overflow:visible;overscroll-behavior:auto}
+ .no-js .shell{position:static;display:block}
+ .no-js .scroller{overflow:visible}
+ .no-js .hdr .wrap{height:auto;flex-wrap:wrap;gap:8px;padding-block:8px}
+ .no-js .burger{display:none}
+ .no-js .nav{position:static;flex:1 1 100%;flex-flow:row wrap;gap:0 16px;visibility:visible;opacity:1;padding:0;margin:0;overflow:visible;font-size:15px;transition:none;border:0}
+ .no-js .nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0}
+}
 @media(min-width:961px){.nav .tel-m{display:none}}
 @media(max-width:900px){
  section{padding:68px 0}
@@ -497,11 +507,12 @@ footer p+p{margin-top:6px}
   </div>
   <form id="zayavka" novalidate>
    <h3>Получить цену и образцы</h3>
-   <label class="f">Имя и заведение<input id="f-name" required name="name" autocomplete="name" placeholder="Анна, бар «Соседи»"></label>
-   <label class="f">Телефон<input id="f-phone" required name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00"></label>
-   <label class="f">Кто вы<select name="type"><option>Бар</option><option>Кафе без кухни</option><option>Магазин</option><option>Кулинария</option><option>Обеды в офис</option><option>Другое</option></select></label>
-   <label class="f">Комментарий<textarea name="msg" rows="3" placeholder="Объём, вкусы, вопросы"></textarea></label>
-   <button class="btn btn-y" type="submit">Отправить заявку</button>
+   <label class="f">Имя и заведение<input id="f-name" disabled required name="name" autocomplete="name" placeholder="Анна, бар «Соседи»"></label>
+   <label class="f">Телефон<input id="f-phone" disabled required name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00"></label>
+   <label class="f">Кто вы<select name="type" disabled><option>Бар</option><option>Кафе без кухни</option><option>Магазин</option><option>Кулинария</option><option>Обеды в офис</option><option>Другое</option></select></label>
+   <label class="f">Комментарий<textarea name="msg" disabled rows="3" placeholder="Объём, вкусы, вопросы"></textarea></label>
+   <button class="btn btn-y" type="submit" disabled>Отправить заявку</button>
+   <noscript><p class="small">Для подготовки письма включите JavaScript или позвоните нам по номеру ниже.</p></noscript>
    <p class="msg" id="lead-msg" role="status" aria-live="polite"></p>
    <p class="small">Или позвоните: <a href="tel:+79633124040" class="nowrap" data-call>+7 963 312-40-40</a>. Отправляя заявку, вы соглашаетесь с <a href="privacy.html">политикой обработки персональных данных</a>.</p>
   </form>
@@ -1035,13 +1046,19 @@ document.documentElement.classList.remove('no-js');
 
   /* Метрика — только если задан номер */
   var MID = String(CONFIG.metrikaId || '').trim();
-  function goal(n){ if (MID && typeof window.ym === 'function') window.ym(Number(MID), 'reachGoal', n); }
+  function goal(n){
+    if (!/^\d+$/.test(MID) || typeof window.ym !== 'function') return;
+    try { window.ym(Number(MID), 'reachGoal', n); }
+    catch (err) { /* optional analytics must never interrupt a visitor action */ }
+  }
   if (/^\d+$/.test(MID)) {
-    window.ym = window.ym || function(){ (window.ym.a = window.ym.a || []).push(arguments); };
-    window.ym.l = Date.now();
-    window.ym(Number(MID), 'init', {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:false});
-    var tag = document.createElement('script'); tag.async = true; tag.src = 'https://mc.yandex.ru/metrika/tag.js';
-    document.head.appendChild(tag);
+    try {
+      window.ym = window.ym || function(){ (window.ym.a = window.ym.a || []).push(arguments); };
+      window.ym.l = Date.now();
+      window.ym(Number(MID), 'init', {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:false});
+      var tag = document.createElement('script'); tag.async = true; tag.src = 'https://mc.yandex.ru/metrika/tag.js';
+      document.head.appendChild(tag);
+    } catch (err) { /* navigation and lead form remain available without analytics */ }
     document.addEventListener('click', function(e){
       var n = e.target.closest && e.target.closest('[data-call],[data-file]');
       if (!n) return;
@@ -1133,15 +1150,23 @@ document.documentElement.classList.remove('no-js');
       document.body.classList.remove('nav-open');
     }
     inertEls.forEach(function(el){ if (el) el.inert = open; });
+    if (open) {
+      var firstLink = nav.querySelector('a[href]');
+      if (firstLink) firstLink.focus({preventScroll:true});
+    }
   }
   function scrollToTarget(href){
     var beh = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    var target = document.getElementById(href.slice(1));
+    if (!target) return;
+    // Keep keyboard and screen-reader position in the destination section.
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({preventScroll:true});
     if (href === '#top' && scroller && window.innerWidth <= 960) {
       scroller.scrollTo({top: 0, behavior: beh});
       return;
     }
-    var target = document.getElementById(href.slice(1));
-    if (target) target.scrollIntoView({behavior: beh, block: 'start'});
+    target.scrollIntoView({behavior: beh, block: 'start'});
   }
   burger.addEventListener('click', function(){ setNav(!navOpen); });
   nav.addEventListener('click', function(e){
@@ -1171,24 +1196,38 @@ document.documentElement.classList.remove('no-js');
   /* заявка: письмо в почтовом клиенте + копия текста */
   var form = document.getElementById('zayavka'), msg = document.getElementById('lead-msg');
   function show(t, ok){ msg.textContent = t; msg.setAttribute('data-show', 'true'); msg.setAttribute('data-ok', ok ? 'true' : 'false'); }
+  var leadAttempt = 0;
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    var attempt = ++leadAttempt;
     var d = new FormData(form);
     var name = String(d.get('name') || '').trim(), tel = String(d.get('phone') || '').trim();
     var digits = tel.replace(/\D/g, '');
     if (name.length < 2) { show('Укажите имя и заведение — как к вам обращаться.', false); form.name.focus(); return; }
-    if (digits.length < 10 || digits.length > 11) { show('Проверьте телефон: нужно 10 цифр или 11 с кодом страны.', false); form.phone.focus(); return; }
+    if (!/^\+?[\d()\s.-]+$/.test(tel) || digits.length < 10 || digits.length > 11) { show('Проверьте телефон: нужно 10 цифр или 11 с кодом страны.', false); form.phone.focus(); return; }
     var text = ['Заявка с сайта Дикман’s Deli', 'Имя и заведение: ' + name, 'Телефон: ' + tel,
       'Кто: ' + d.get('type'), 'Комментарий: ' + (String(d.get('msg') || '').trim() || '—')].join('\n');
-    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function(){});
-    goal('lead_submit');
+    var copied;
+    try {
+      copied = navigator.clipboard && navigator.clipboard.writeText
+        ? Promise.resolve(navigator.clipboard.writeText(text)).then(function(){ return true; }, function(){ return false; })
+        : Promise.resolve(false);
+    } catch (err) { copied = Promise.resolve(false); }
+    // A client-side handoff is not a delivered message or a confirmed lead.
+    goal('lead_handoff_attempt');
     if (CONFIG.email) {
       window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Заявка с сайта: ' + d.get('type')) + '&body=' + encodeURIComponent(text);
       show('Открываем почту с готовой заявкой. Если письмо не открылось — позвоните: ' + phone, true);
     } else {
-      show('Заявка скопирована. Позвоните по номеру ' + phone + ' — оформим по телефону.', true);
+      copied.then(function(ok) {
+        if (attempt !== leadAttempt) return;
+        if (ok) show('Заявка скопирована. Позвоните по номеру ' + phone + ' — оформим по телефону.', true);
+        else show('Не удалось скопировать заявку. Позвоните по номеру ' + phone, false);
+      });
     }
   });
+  // Не допускаем стандартную отправку формы с личными данными в URL, если JS не загрузился.
+  form.querySelectorAll('[disabled]').forEach(function(control){ control.disabled = false; });
 })();
 </script>
 </body>
