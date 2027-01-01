@@ -38,7 +38,6 @@
 :root{--cream:#F5EFE4;--cream2:#EDE4D3;--smoke:#5A2E1F;--mustard:#D9A23B;--ink:#1E1A17;--muted:#62574D;--dark:#17120F;--dark2:#221B16;--line:#D8CCB8;--r:14px;--hh:68px;--hdr-h:var(--hh);--nav-top:var(--hh)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--cream);scroll-padding-top:calc(var(--hdr-h) + 16px)}
-@media (prefers-reduced-motion:reduce){html,.scroller{scroll-behavior:auto}*{transition:none!important}}
 body{font-family:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 main,footer{overflow-x:clip}
 @media(min-width:961px){.shell,.scroller{display:contents}}
@@ -317,6 +316,7 @@ footer p+p{margin-top:6px}
  .hero p{font-size:15.5px;margin-bottom:16px}
  .facts{margin-top:20px;gap:16px 24px}
 }
+@media (prefers-reduced-motion:reduce){html,.scroller{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1155,41 +1155,34 @@ document.documentElement.classList.remove('no-js');
       if (firstLink) firstLink.focus({preventScroll:true});
     }
   }
-  function scrollToTarget(href){
-    var beh = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    var target = document.getElementById(href.slice(1));
-    if (!target) return;
-    // Keep keyboard and screen-reader position in the destination section.
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-    target.focus({preventScroll:true});
-    if (href === '#top' && scroller && window.innerWidth <= 960) {
-      scroller.scrollTo({top: 0, behavior: beh});
-      return;
-    }
-    target.scrollIntoView({behavior: beh, block: 'start'});
-  }
-  burger.addEventListener('click', function(){ setNav(!navOpen); });
-  nav.addEventListener('click', function(e){
+  // Leave navigation (including fragment history, modifiers and scrolling) to
+  // the anchor. Only move focus after the section becomes interactive again.
+  function onSectionLink(e){
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest('a');
     if (!a) return;
+    setNav(false);
     var href = a.getAttribute('href') || '';
-    if (href.charAt(0) === '#') {
-      e.preventDefault();
-      setNav(false);
-      scrollToTarget(href);
-      if (history.replaceState) history.replaceState(null, '', href);
-    } else {
-      setNav(false);
-    }
+    if (href.charAt(0) !== '#') return;
+    var target = document.getElementById(href.slice(1));
+    if (!target) return;
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({preventScroll:true});
+  }
+  // Some browsers restore the window's scroll position on Back/Forward,
+  // but leave the independent mobile scroller at the previous fragment.
+  window.addEventListener('hashchange', function(){
+    var target = document.getElementById(location.hash.slice(1));
+    if (!target || !scroller.contains(target)) return;
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    setNav(false);
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
   });
+  burger.addEventListener('click', function(){ setNav(!navOpen); });
+  nav.addEventListener('click', onSectionLink);
   var logo = document.querySelector('.logo');
-  if (logo) logo.addEventListener('click', function(e){
-    if (window.innerWidth <= 960) {
-      e.preventDefault();
-      setNav(false);
-      scrollToTarget('#top');
-    }
-  });
+  if (logo) logo.addEventListener('click', onSectionLink);
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && navOpen) { setNav(false); burger.focus({preventScroll:true}); } });
   window.addEventListener('resize', function(){ if (window.innerWidth > 960 && navOpen) setNav(false); });
 
